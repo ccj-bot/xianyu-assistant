@@ -1,0 +1,998 @@
+{
+  "schema": "reference-assets-ui-audit.v1",
+  "readOnly": true,
+  "networkRequests": 0,
+  "executedJavascript": false,
+  "accountAccess": false,
+  "settingsSaved": false,
+  "tasksStarted": false,
+  "sourceFiles": [
+    {
+      "file": "use-items-CQCx9Jie.js",
+      "bytes": 21427,
+      "sha256": "e8da5c33b937b4dd7115fbc36977ba977421af3adb7a704b57dfba0e6df272df"
+    },
+    {
+      "file": "hero-upgrade-pavg6qp_.js",
+      "bytes": 27892,
+      "sha256": "85120c08229c727b80c28d8654a0d47365572dbe34ace51367856dc06cdef58a"
+    },
+    {
+      "file": "index-D07jVlqL.js",
+      "bytes": 266827,
+      "sha256": "3496252fecaac3998396fa2a48c61e7bd2eba763505a5003b2195dd3fe65eee6"
+    },
+    {
+      "file": "index-Cl9GLIEB.js",
+      "bytes": 86686,
+      "sha256": "a7fd287383fc0f259e9cbd64ca4a2a10c907ef39c2439505cb9fa92b63248f5c"
+    }
+  ],
+  "scope": "已下载公开前端与已有脱敏UI证据；只记录功能白名单，不记录角色昵称、角色ID、URL会话或任何凭据。",
+  "contractBoundary": {
+    "allListedApis": "第三方网页自己的后台接口，不是游戏WebSocket cmd；不能据此证明游戏参数/成本/版本兼容。",
+    "sse": {
+      "method": "POST",
+      "prefix": "/api",
+      "accountHeader": "X-Game-Account-Id",
+      "events": [
+        "progress",
+        "complete",
+        "completed",
+        "notice",
+        "error",
+        "heartbeat"
+      ],
+      "defaultAutoReconnect": true,
+      "defaultReconnectDelayMs": 1000,
+      "xhrTimeoutMs": 18000000
+    },
+    "frontendDefaultMissingInventory": "网页用||0或??0展示库存；我们仍应保留未知，不照搬为已知0。"
+  },
+  "equipmentRefining": {
+    "tabs": [
+      "指定淬炼",
+      "开孔淬炼",
+      "灵鱼淬炼",
+      "宠物淬炼"
+    ],
+    "specified": {
+      "defaults": {
+        "position": "weapon",
+        "quenchCount": 1000,
+        "attrGrade": 0,
+        "attrPercent": 80,
+        "autoLock": false,
+        "delay": 0,
+        "selectedAttrs": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false,
+          "6": false,
+          "7": false,
+          "8": false,
+          "9": false,
+          "10": false,
+          "11": false,
+          "12": false,
+          "13": false,
+          "14": false,
+          "15": false,
+          "16": false,
+          "17": false,
+          "18": false,
+          "19": false,
+          "20": false,
+          "21": false
+        }
+      },
+      "limits": {
+        "quenchCount": [
+          1,
+          10000
+        ],
+        "attrPercent": [
+          1,
+          100
+        ],
+        "delayMs": {
+          "min": 0,
+          "max": 10000,
+          "step": 10
+        }
+      },
+      "qualityLabels": [
+        "无",
+        "白",
+        "绿",
+        "蓝",
+        "紫",
+        "橙",
+        "红"
+      ],
+      "qualityMeaning": {
+        "attrGrade0": "前端文案建议追高数值红时选择无；后端实际颜色/比例组合判定未公开，不能自行推导。",
+        "attrPercent": "传给第三方后台的attrNum；前端不是游戏原始GDQuench.attrNum的等价证明。"
+      },
+      "autoLockLabel": "开启（每种目标保留一条，按装备词条槽位数量锁定）",
+      "autoLockUnknown": "前端只有选项、提交字段及说明；实际逐条锁定和停止算法由第三方后台执行，无法从这里确认。",
+      "retainedSlots": "isLockeds是UI锁定词条的1起始槽位列表，he.map((entry,index)=>entry.locked?index+1:null)。",
+      "requestFields": [
+        "heroId",
+        "part",
+        "totalCount",
+        "colorId",
+        "attrNum",
+        "autoLock",
+        "delay",
+        "attrIds",
+        "isLockeds"
+      ],
+      "validationApi": {
+        "method": "POST",
+        "path": "/game/verifyIsLockeds"
+      },
+      "executionApi": {
+        "method": "POST",
+        "path": "/game/equipmentSpecifyQuench",
+        "transport": "SSE"
+      },
+      "uiCostClaim": {
+        "whiteJadePerAttempt": 100,
+        "totalExpression": "100 * quenchCount",
+        "currentGameCostVerified": false
+      },
+      "separateMutations": [
+        {
+          "path": "/game/equipmentUpdateQuenchLock",
+          "fields": [
+            "heroId",
+            "part",
+            "slot",
+            "isLocked",
+            "type"
+          ]
+        },
+        {
+          "path": "/game/equipmentChangeQuench",
+          "note": "翻面；UI检查当前淬炼次数达到10000"
+        },
+        {
+          "path": "/game/equipmentUpgradeAll",
+          "note": "一键升级"
+        }
+      ],
+      "targetSelectionBeforeSubmit": "勾选属性ID提交前剔除已锁词条的属性名称；后端是否允许同属性重复及停止策略仍不能由前端证明。",
+      "displayedStatFormula": "页面展示用attrMaxPercent[attrId] * (raw GDQuench.attrNum / 100)，保留1位小数；不是我们当前配置已核实的换算。",
+      "manualLockToggleContract": "gameVersionId不为1/2时，点击锁定会立即POST /game/equipmentUpdateQuenchLock；此控件不是单纯保存本地目标。",
+      "observedMaterialIdsInThirdPartyUi": {
+        "whiteJade": 1022,
+        "coloredJade": 1023
+      }
+    },
+    "slotOpening": {
+      "defaults": {
+        "eachPositionSelected": false,
+        "eachPositionQuenchCount": 9000
+      },
+      "uiPolicy": "未超过9000次默认补到9000，超过9000次最多补到9500；不会保留任何现有词条，也不支持锁定原词条。",
+      "requestFields": [
+        "heroId",
+        "parts",
+        "totalCounts"
+      ],
+      "executionApi": "/game/equipmentQuench",
+      "mustRemainSeparateFromPreserveLocksStrategy": true
+    },
+    "petFirstPass": {
+      "defaultQuenchCount": 1000,
+      "defaultColorId": 6,
+      "defaultQuenchId": 0,
+      "selectedAttrsDefault": false,
+      "uiMaximumAttempts": 10000,
+      "minimumPetLevel": 50,
+      "uiStopDescription": "不选副属性时达目标品阶停止；选择后需同时满足品阶和副属性。",
+      "currency": "幻彩灵果",
+      "costIsDisplayedAsEstimate": true,
+      "notEquipmentRefining": true
+    }
+  },
+  "fishAndPearls": {
+    "pearlRefining": {
+      "defaultQuenchCount": 500,
+      "limits": [
+        1,
+        1000
+      ],
+      "selectedAttrsDefault": false,
+      "requiredAttributeCount": 3,
+      "uiCostClaim": "每次1灵贝，总计quenchCount；仅第三方UI声明，未核实当前端实际扣款规则。",
+      "attributeMismatchConfirmation": true,
+      "executionApi": "/game/artifactOpenPearl",
+      "transport": "POST SSE",
+      "requestVariants": [
+        {
+          "condition": "gameVersionId不为1/2",
+          "fields": [
+            "heroId",
+            "itemId",
+            "pearlId",
+            "isLockeds",
+            "totalCount"
+          ]
+        },
+        {
+          "condition": "gameVersionId为1/2且无pearlId",
+          "fields": [
+            "heroId",
+            "itemId",
+            "isLockeds",
+            "totalCount"
+          ]
+        },
+        {
+          "condition": "gameVersionId为1/2且有pearlId",
+          "fields": [
+            "pearlId",
+            "isLockeds",
+            "totalCount"
+          ]
+        }
+      ],
+      "importantFieldMeaning": "这里isLockeds是选中的3个属性ID，不是装备洗练锁槽列表；同名字段不可跨功能复用。",
+      "versionIdToOurProviderMapping": {
+        "source": "公开前端gameVersionOptions标签，未用游戏账号执行验证",
+        "frontendNamedProviders": {
+          "cs": {
+            "id": 7,
+            "label": "创世咸鱼"
+          },
+          "wushuang": {
+            "id": 5,
+            "label": "国际无双服"
+          },
+          "dream": {
+            "id": 6,
+            "label": "梦想咸鱼"
+          }
+        },
+        "activeOptionsUseNonLegacyRequestVariant": true,
+        "gameProtocolCompatibilityVerified": false
+      }
+    },
+    "lineupAssignment": {
+      "presets": 5,
+      "slotsPerPreset": 5,
+      "selectedPresetDefault": 1,
+      "toyDefault": "",
+      "fishDefault": "",
+      "skillBallDefault": "",
+      "nameMaxCharacters": 3,
+      "defaultName": "阵容N",
+      "localNameScope": [
+        "userId",
+        "gameAccountId"
+      ],
+      "fishSources": [
+        "背包鱼灵个体",
+        "已在其他英雄上佩戴的鱼灵"
+      ],
+      "deduplicateSelectedFishInstances": true,
+      "skillBallReuseBoundedByAvailableCount": true,
+      "skillBallDisabledWithoutPearlCapableFish": true,
+      "legacyDataFields": [
+        "pearls",
+        "pearlSkillBalls"
+      ],
+      "otherDataFields": [
+        "pearlMap",
+        "pearlSkillStorage"
+      ],
+      "saveApi": {
+        "method": "POST",
+        "path": "/user/lineup/save"
+      },
+      "readApi": {
+        "method": "GET",
+        "path": "/user/lineups"
+      },
+      "saveFields": [
+        "index",
+        "name",
+        "toyId",
+        "legionResearch",
+        "heroes"
+      ],
+      "savedHeroFields": [
+        "position",
+        "heroId",
+        "artifactId",
+        "pearlId",
+        "skillBallId"
+      ],
+      "savedPositionBase": 1,
+      "switchApi": {
+        "method": "POST",
+        "path": "/game/switchLineup",
+        "fields": [
+          "index"
+        ]
+      },
+      "dirtyMustSaveBeforeSwitch": true,
+      "uiStatementOnly": "保存会记录俱乐部科技；1级武将会无损换将。这不是已验证的游戏协议或无损保证。"
+    }
+  },
+  "heroUpgrade": {
+    "initialTargetLevels": "主公和当前5个布阵武将的当前等级",
+    "targetMinimum": "当前等级",
+    "targetMaximum": 6000,
+    "replaceOrClearHeroPosition": true,
+    "upgradePositionBase": 0,
+    "requiresConfirmation": true,
+    "executionApi": {
+      "method": "POST",
+      "path": "/game/heroUpgradeAll"
+    },
+    "fields": {
+      "lordLevel": "有修改才提交",
+      "heroes": [
+        {
+          "position": "0..4",
+          "heroId": "所选ID或null清空",
+          "targetLevel": "数值，空位0"
+        }
+      ]
+    },
+    "unsupportedGuarantee": "等级调整页说明仅直接下阵上阵，不支持无损换将。"
+  },
+  "itemUse": {
+    "allRequestedCountsDefault": 0,
+    "inputsDisabledWhileRunning": true,
+    "confirmationBeforeStart": true,
+    "uiMaximum": "对应背包数量",
+    "autoReconnect": false,
+    "syncCooldownSeconds": 60,
+    "sequence": [
+      "招募",
+      "开箱",
+      "普通钓鱼",
+      "高级钓鱼",
+      "扫荡魔毯",
+      "火把",
+      "金锤",
+      "随机武将碎片"
+    ],
+    "options": [
+      {
+        "label": "招募令",
+        "itemIds": [
+          1001
+        ],
+        "api": "/game/heroRecruit",
+        "fields": {
+          "recruitType": 1,
+          "recruitNumber": "count"
+        },
+        "uiNote": "十连优先，余数单抽"
+      },
+      {
+        "label": "木/青铜/黄金/铂金/钻石箱",
+        "itemIds": [
+          2001,
+          2002,
+          2003,
+          2004,
+          2005
+        ],
+        "api": "/game/itemOpenbox",
+        "fields": [
+          "itemIds",
+          "numbers"
+        ],
+        "displayedPointWeights": {
+          "2001": 1,
+          "2002": 10,
+          "2003": 20,
+          "2004": 50
+        },
+        "diamondNotIncludedInDisplayedPoints": true
+      },
+      {
+        "label": "普通/高级鱼竿",
+        "itemIds": [
+          1011,
+          1012
+        ],
+        "api": "/game/artifactLottery",
+        "fields": [
+          "type",
+          "lotteryNumber"
+        ],
+        "types": {
+          "normal": 1,
+          "advanced": 2
+        }
+      },
+      {
+        "label": "扫荡魔毯",
+        "itemIds": [
+          1021
+        ],
+        "api": "/game/useMagicCarpet",
+        "fields": [
+          "count"
+        ]
+      },
+      {
+        "label": "木材/青铜/咸神火把",
+        "itemIds": [
+          1008,
+          1009,
+          1010
+        ],
+        "api": "/game/useItemTorch",
+        "fields": [
+          "itemIds",
+          "quantitys"
+        ]
+      },
+      {
+        "label": "金锤",
+        "itemIds": [
+          6001
+        ],
+        "api": "/game/useItem",
+        "fields": [
+          "itemId",
+          "count"
+        ]
+      },
+      {
+        "label": "紫将/橙将/红将碎片",
+        "itemIds": [
+          3005,
+          3006,
+          3007
+        ],
+        "api": "/game/useItem",
+        "fields": [
+          "itemId",
+          "count"
+        ]
+      }
+    ],
+    "activityGapFill": {
+      "recruitPointsPerRound": 400,
+      "boxPointsPerRound": 8000,
+      "fishingMonthlyThreshold": "网页完美(3)/创世(7)为1000，其余当前选项160；仍是第三方前端常量，不证明本服活动目标。",
+      "gapCappedByObservedInventory": true,
+      "boxGapOrder": [
+        "铂金",
+        "黄金",
+        "青铜",
+        "木箱"
+      ]
+    },
+    "failureBehavior": "按顺序await，任一步reject后停在catch；金锤断线明确提示先同步背包确认结果；没有证明失败可安全自动重发。",
+    "successBehavior": "再同步角色与活动，全部完成后请求数量和进度重置0"
+  },
+  "suggestedOwnSettings": [
+    {
+      "priority": 1,
+      "feature": "装备目标增加数值比例阈值和可选自动锁定命中词条",
+      "conditions": "每目标可重复count仍保留；比例需本端当前QuenchAttrConf换算，缺配置仅保存并blocked。"
+    },
+    {
+      "priority": 1,
+      "feature": "材料预算按资源分开",
+      "fields": [
+        "次数上限",
+        "白玉上限",
+        "彩玉/锁定材料上限",
+        "金砖上限默认0"
+      ],
+      "conditions": "用本端当前成本及实际库存校验，不能照抄100白玉或把不同材料数量相加。"
+    },
+    {
+      "priority": 1,
+      "feature": "物品批量使用分类型保存数量并显示库存、消耗预览和逐项进度",
+      "conditions": "按各端实际协议白名单适配；部分失败先重新读取，取消和重复点击不重发。"
+    },
+    {
+      "priority": 2,
+      "feature": "5套私人阵容快照：武将/灵鱼个体/鱼珠/玩具",
+      "conditions": "绑定账号、服、role和当前装备；显示替换来源，不借用第三方后台接口。"
+    },
+    {
+      "priority": 2,
+      "feature": "灵鱼/鱼珠3属性及灵贝次数预算独立设置",
+      "conditions": "与装备洗练不同模块；同名isLockeds不复用；目前可保存个人预览。"
+    },
+    {
+      "priority": 3,
+      "feature": "活动补差数量预览",
+      "conditions": "使用本服当前活动目标与服务器时间；先计算候选数量，不因第三方硬编码就消费。"
+    }
+  ],
+  "notProven": [
+    "第三方后台的具体自动停止/自动锁定/比例比较算法",
+    "第三方接口到各私服游戏cmd的转换",
+    "当前私服真实单价、免费次数及额外锁定材料费用",
+    "数字gameVersionId对应我们provider的映射",
+    "阵容切换无损承诺"
+  ],
+  "evidenceAnchors": [
+    {
+      "file": "use-items-CQCx9Jie.js",
+      "characterOffset": 3260,
+      "anchor": "ra=C({count:0"
+    },
+    {
+      "file": "use-items-CQCx9Jie.js",
+      "characterOffset": 3291,
+      "anchor": "sa=C({wooden:0"
+    },
+    {
+      "file": "use-items-CQCx9Jie.js",
+      "characterOffset": 9101,
+      "anchor": "E({itemId:6001,count:ma.count}"
+    },
+    {
+      "file": "use-items-CQCx9Jie.js",
+      "characterOffset": 6961,
+      "anchor": "I({itemIds:l,numbers:n}"
+    },
+    {
+      "file": "hero-upgrade-pavg6qp_.js",
+      "characterOffset": 1891,
+      "anchor": "Re=C(\"1\")"
+    },
+    {
+      "file": "hero-upgrade-pavg6qp_.js",
+      "characterOffset": 11548,
+      "anchor": "Gl=t({toyId:\"\""
+    },
+    {
+      "file": "hero-upgrade-pavg6qp_.js",
+      "characterOffset": 14843,
+      "anchor": "La=()=>({index:Fl.value"
+    },
+    {
+      "file": "hero-upgrade-pavg6qp_.js",
+      "characterOffset": 18809,
+      "anchor": "max:6e3"
+    },
+    {
+      "file": "index-D07jVlqL.js",
+      "characterOffset": 116927,
+      "anchor": "re=$({position:\"weapon\""
+    },
+    {
+      "file": "index-D07jVlqL.js",
+      "characterOffset": 138573,
+      "anchor": "autoLock?\"开启"
+    },
+    {
+      "file": "index-D07jVlqL.js",
+      "characterOffset": 138893,
+      "anchor": "const t={heroId:U.value,part:Ae[re.position]"
+    },
+    {
+      "file": "index-D07jVlqL.js",
+      "characterOffset": 79963,
+      "anchor": "be=$({quenchCount:500"
+    },
+    {
+      "file": "index-Cl9GLIEB.js",
+      "characterOffset": 63050,
+      "anchor": "function Tt("
+    },
+    {
+      "file": "index-Cl9GLIEB.js",
+      "characterOffset": 70409,
+      "anchor": "url:\"/game/equipmentSpecifyQuench\""
+    },
+    {
+      "file": "index-Cl9GLIEB.js",
+      "characterOffset": 72843,
+      "anchor": "url:\"/game/verifyIsLockeds\""
+    },
+    {
+      "file": "index-Cl9GLIEB.js",
+      "characterOffset": 17457,
+      "anchor": "url:\"/user/lineup/save\""
+    }
+  ],
+  "liveUiEvidence": {
+    "file": "live_accessibility.json",
+    "sha256": "02e98d3385a7ee638236dd91e2ab37cdc826564f257bc4391171008eb3cabc43",
+    "originMatches": true,
+    "settingsSaved": false,
+    "tasksStarted": false,
+    "allowlistedControlNames": [
+      "宠物淬炼",
+      "延迟(ms)",
+      "开孔淬炼",
+      "指定淬炼",
+      "每次淬炼消耗100白玉",
+      "灵鱼淬炼",
+      "自动锁定",
+      "词条品阶",
+      "词条百分比"
+    ]
+  },
+  "publicFrontendOptionTables": {
+    "sourceFile": "index-Cl9GLIEB.js",
+    "method": "offline literal base64/XOR decoding of the public data array, no JavaScript evaluation",
+    "currentGameConfig": false,
+    "tables": {
+      "positionList": [
+        {
+          "label": "武器",
+          "value": "weapon",
+          "partId": 1
+        },
+        {
+          "label": "铠甲",
+          "value": "armor",
+          "partId": 2
+        },
+        {
+          "label": "头盔",
+          "value": "helmet",
+          "partId": 3
+        },
+        {
+          "label": "坐骑",
+          "value": "mount",
+          "partId": 4
+        }
+      ],
+      "positionMap": {
+        "weapon": "1",
+        "armor": "2",
+        "helmet": "3",
+        "mount": "4"
+      },
+      "gradeList": [
+        {
+          "label": "无",
+          "value": 0
+        },
+        {
+          "label": "白",
+          "value": 1
+        },
+        {
+          "label": "绿",
+          "value": 2
+        },
+        {
+          "label": "蓝",
+          "value": 3
+        },
+        {
+          "label": "紫",
+          "value": 4
+        },
+        {
+          "label": "橙",
+          "value": 5
+        },
+        {
+          "label": "红",
+          "value": 6
+        }
+      ],
+      "attributeList": [
+        {
+          "label": "攻击",
+          "value": 1
+        },
+        {
+          "label": "血量",
+          "value": 2
+        },
+        {
+          "label": "防御",
+          "value": 3
+        },
+        {
+          "label": "速度",
+          "value": 4
+        },
+        {
+          "label": "破甲",
+          "value": 5
+        },
+        {
+          "label": "破甲抵抗",
+          "value": 6
+        },
+        {
+          "label": "精准",
+          "value": 7
+        },
+        {
+          "label": "格挡",
+          "value": 8
+        },
+        {
+          "label": "减伤",
+          "value": 9
+        },
+        {
+          "label": "暴击",
+          "value": 10
+        },
+        {
+          "label": "暴击抵抗",
+          "value": 11
+        },
+        {
+          "label": "爆伤",
+          "value": 12
+        },
+        {
+          "label": "爆伤抵抗",
+          "value": 13
+        },
+        {
+          "label": "技能伤害",
+          "value": 14
+        },
+        {
+          "label": "免控",
+          "value": 15
+        },
+        {
+          "label": "眩晕免疫",
+          "value": 16
+        },
+        {
+          "label": "冰冻免疫",
+          "value": 17
+        },
+        {
+          "label": "沉默免疫",
+          "value": 18
+        },
+        {
+          "label": "流血免疫",
+          "value": 19
+        },
+        {
+          "label": "中毒免疫",
+          "value": 20
+        },
+        {
+          "label": "灼烧免疫",
+          "value": 21
+        }
+      ],
+      "attrMaxPercent": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 20,
+        "6": 35,
+        "7": 20,
+        "8": 20,
+        "9": 15,
+        "10": 20,
+        "11": 20,
+        "12": 20,
+        "13": 20,
+        "14": 20,
+        "15": 20,
+        "16": 40,
+        "17": 40,
+        "18": 40,
+        "19": 40,
+        "20": 40,
+        "21": 40
+      },
+      "fishBeadAttributeList": [
+        {
+          "id": 51,
+          "name": "破甲"
+        },
+        {
+          "id": 52,
+          "name": "破甲抵抗"
+        },
+        {
+          "id": 53,
+          "name": "精准"
+        },
+        {
+          "id": 54,
+          "name": "格挡"
+        },
+        {
+          "id": 56,
+          "name": "减伤"
+        },
+        {
+          "id": 57,
+          "name": "暴击"
+        },
+        {
+          "id": 58,
+          "name": "暴击抵抗"
+        },
+        {
+          "id": 59,
+          "name": "爆伤"
+        },
+        {
+          "id": 60,
+          "name": "爆伤抵抗"
+        },
+        {
+          "id": 61,
+          "name": "技能伤害"
+        },
+        {
+          "id": 62,
+          "name": "技能减伤"
+        },
+        {
+          "id": 63,
+          "name": "免控"
+        },
+        {
+          "id": 64,
+          "name": "控制命中"
+        },
+        {
+          "id": 68,
+          "name": "流血免疫"
+        },
+        {
+          "id": 69,
+          "name": "中毒免疫"
+        },
+        {
+          "id": 70,
+          "name": "灼烧免疫"
+        },
+        {
+          "id": 71,
+          "name": "治疗增强"
+        },
+        {
+          "id": 78,
+          "name": "流血命中"
+        },
+        {
+          "id": 79,
+          "name": "中毒命中"
+        },
+        {
+          "id": 80,
+          "name": "灼烧命中"
+        },
+        {
+          "id": 301,
+          "name": "怒气速率"
+        }
+      ],
+      "fishBeadAttributeListLegacyGameVersion": [
+        {
+          "id": 1,
+          "name": "破甲"
+        },
+        {
+          "id": 2,
+          "name": "破甲抵抗"
+        },
+        {
+          "id": 3,
+          "name": "精准"
+        },
+        {
+          "id": 4,
+          "name": "格挡"
+        },
+        {
+          "id": 5,
+          "name": "暴击"
+        },
+        {
+          "id": 6,
+          "name": "暴击抵抗"
+        },
+        {
+          "id": 7,
+          "name": "爆伤"
+        },
+        {
+          "id": 8,
+          "name": "爆伤抵抗"
+        },
+        {
+          "id": 9,
+          "name": "技能伤害"
+        },
+        {
+          "id": 10,
+          "name": "技能减伤"
+        },
+        {
+          "id": 11,
+          "name": "治疗增强"
+        },
+        {
+          "id": 12,
+          "name": "怒气速率"
+        },
+        {
+          "id": 13,
+          "name": "控制命中"
+        },
+        {
+          "id": 14,
+          "name": "免控"
+        },
+        {
+          "id": 15,
+          "name": "流血命中"
+        },
+        {
+          "id": 16,
+          "name": "中毒命中"
+        },
+        {
+          "id": 17,
+          "name": "灼烧命中"
+        },
+        {
+          "id": 18,
+          "name": "流血免疫"
+        },
+        {
+          "id": 19,
+          "name": "中毒免疫"
+        },
+        {
+          "id": 20,
+          "name": "灼烧免疫"
+        },
+        {
+          "id": 21,
+          "name": "减伤"
+        }
+      ],
+      "gameVersionOptions": [
+        {
+          "text": "完美咸鱼",
+          "value": "3"
+        },
+        {
+          "text": "巅峰咸鱼",
+          "value": "4"
+        },
+        {
+          "text": "国际无双服",
+          "value": "5"
+        },
+        {
+          "text": "梦想咸鱼",
+          "value": "6"
+        },
+        {
+          "text": "创世咸鱼",
+          "value": "7"
+        },
+        {
+          "text": "星心咸鱼",
+          "value": "8"
+        }
+      ]
+    }
+  }
+}

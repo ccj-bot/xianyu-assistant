@@ -1,0 +1,261 @@
+{
+  "configurations": [
+    {
+      "provider": "cs",
+      "serverId": 1,
+      "current": true,
+      "version": "417e1dc787",
+      "source": "runtime-observation:weekly_calibration_live_check.json",
+      "sourceEvidence": {
+        "kind": "runtime_observation",
+        "recruitTicketIdConfirmedByNetChange": true,
+        "calibrationReportSha256": "de2a5d2cd48ed35ef39facd2f7d8d0efe25a784b7c5c687ded25cc620c5da001"
+      },
+      "tables": {
+        "ConstantConf": {
+          "recruitTicketId": 1001
+        }
+      }
+    },
+    {
+      "provider": "wushuang",
+      "serverId": 1303,
+      "current": true,
+      "version": "beb307e199v1",
+      "source": "runtime-observation:weekly_calibration_live_check.json",
+      "sourceEvidence": {
+        "kind": "runtime_observation",
+        "recruitTicketIdConfirmedByNetChange": true,
+        "calibrationReportSha256": "0cde2262e1a97f92319edbd754335b1dfe74ddd855f30ef3ffded3a52b46a93d"
+      },
+      "tables": {
+        "ConstantConf": {
+          "recruitTicketId": 1001
+        }
+      }
+    },
+    {
+      "provider": "dream",
+      "serverId": 26501,
+      "current": true,
+      "version": "22703",
+      "source": "runtime-observation:weekly_calibration_live_check.json",
+      "sourceEvidence": {
+        "kind": "runtime_observation",
+        "recruitTicketIdConfirmedByNetChange": true,
+        "calibrationReportSha256": "0dcde7c3d9b0a4b9cd589c7f0461011d0b2e5bdcee7fede34172e5c1a4c54160",
+        "publicItemTableSource": "http://202.189.8.250:29999/data/22703/config.json",
+        "roundRewardOptionsSource": "http://202.189.8.250:29999/data/22703/config.json",
+        "roundRewardOptionsSha256": "28cbf278668b2930b308bb375675f03bff195059e922073e61e4a3bdd31b031f",
+        "roundRewardRuntimeVersionRechecked": "2026-10-24; runtime_round_inspect; same version 22703"
+      },
+      "tables": {
+        "ConstantConf": {
+          "recruitTicketId": 1001,
+          "recruitWeekRoundReward": [
+            {
+              "type": 3,
+              "itemId": 1014,
+              "value": 12000
+            },
+            {
+              "type": 3,
+              "itemId": 3201,
+              "value": 150
+            },
+            {
+              "type": 3,
+              "itemId": 1016,
+              "value": 7500
+            },
+            {
+              "type": 3,
+              "itemId": 1006,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1003,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1026,
+              "value": 2000
+            },
+            {
+              "type": 3,
+              "itemId": 1013,
+              "value": 1
+            }
+          ],
+          "boxWeekRoundReward": [
+            {
+              "type": 3,
+              "itemId": 3201,
+              "value": 150
+            },
+            {
+              "type": 3,
+              "itemId": 1016,
+              "value": 7500
+            },
+            {
+              "type": 3,
+              "itemId": 1006,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1003,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1026,
+              "value": 2000
+            },
+            {
+              "type": 3,
+              "itemId": 1013,
+              "value": 1
+            }
+          ]
+        },
+        "ItemConf": {
+          "2001": {
+            "id": 2001,
+            "type": 3,
+            "params": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "2004": {
+            "id": 2004,
+            "type": 3,
+            "params": [
+              50,
+              4,
+              4,
+              1,
+              4
+            ]
+          }
+        }
+      },
+      "confirmedBoxScores": {
+        "2001": 1,
+        "2004": 50
+      },
+      "boxScorePeriod": {
+        "activityId": 2,
+        "openTime": 1792339200000
+      }
+    },
+    {
+      "provider": "dianfeng",
+      "current": true,
+      "version": "22736",
+      "versionAuthority": "login_manifest",
+      "source": "http://newcdn.hfqynn.top/data/22736/config.json",
+      "sourceEvidence": {
+        "assetSha256": "271858599b7a2e345e057bf8ac3b4ba8463e46094905dd43544f649c174f85e2",
+        "assetBytes": 32100309,
+        "nativeSourceSha256": "d5c92dfc6d391f3248b554a01c0015a526a71a032f3a111d31be25d5bad1e382",
+        "versionResolution": "RemoteConfigs._resolveConfigVer prefers selected login manifest; observed WS version22672 differs from manifest22736",
+        "runtimeManifestRecheckRequired": true
+      },
+      "tables": {
+        "ConstantConf": {
+          "recruitTicketId": 1001,
+          "recruitWeekRoundReward": [
+            {
+              "type": 3,
+              "itemId": 1014,
+              "weight": 1,
+              "value": 12000
+            },
+            {
+              "type": 3,
+              "itemId": 3201,
+              "weight": 1,
+              "value": 150
+            },
+            {
+              "type": 3,
+              "itemId": 1016,
+              "weight": 1,
+              "value": 7500
+            },
+            {
+              "type": 3,
+              "itemId": 1006,
+              "weight": 1,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1003,
+              "weight": 1,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1026,
+              "weight": 1,
+              "value": 2000
+            },
+            {
+              "type": 3,
+              "itemId": 1013,
+              "weight": 1,
+              "value": 1
+            }
+          ],
+          "boxWeekRoundReward": [
+            {
+              "type": 3,
+              "itemId": 3201,
+              "weight": 1,
+              "value": 150
+            },
+            {
+              "type": 3,
+              "itemId": 1016,
+              "weight": 1,
+              "value": 7500
+            },
+            {
+              "type": 3,
+              "itemId": 1006,
+              "weight": 1,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1003,
+              "weight": 1,
+              "value": 20000
+            },
+            {
+              "type": 3,
+              "itemId": 1026,
+              "weight": 1,
+              "value": 2000
+            },
+            {
+              "type": 3,
+              "itemId": 1013,
+              "weight": 1,
+              "value": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

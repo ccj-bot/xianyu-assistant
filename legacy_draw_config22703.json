@@ -1,0 +1,976 @@
+{
+  "provider": "dream",
+  "version": "22703",
+  "source": "Dream current9 public config; SHA256 28cbf278668b2930b308bb375675f03bff195059e922073e61e4a3bdd31b031f",
+  "config": {
+    "LegacyConstant": {
+      "createLegacyExp": 100,
+      "createLegacyConsume": {
+        "type": 3,
+        "itemId": 37007,
+        "weight": 1,
+        "value": 200
+      },
+      "exchangeExpRate": [
+        10,
+        8
+      ],
+      "speedUpConsume": 10,
+      "bagMax": 500,
+      "bagExtra": 2000,
+      "bagMaxLevelNeed": 10
+    },
+    "LegacyConf": {
+      "1": {
+        "legacyId": 1,
+        "color": 1,
+        "resolveExp": 50,
+        "name": "随便掌"
+      },
+      "2": {
+        "legacyId": 2,
+        "color": 1,
+        "resolveExp": 50,
+        "name": "折凳要诀"
+      },
+      "101": {
+        "legacyId": 101,
+        "color": 2,
+        "resolveExp": 50,
+        "name": "退堂鼓"
+      },
+      "102": {
+        "legacyId": 102,
+        "color": 2,
+        "resolveExp": 50,
+        "name": "杠上开花手"
+      },
+      "201": {
+        "legacyId": 201,
+        "color": 3,
+        "resolveExp": 50,
+        "name": "也行刀法"
+      },
+      "202": {
+        "legacyId": 202,
+        "color": 3,
+        "resolveExp": 50,
+        "name": "摸牌透视眼"
+      },
+      "301": {
+        "legacyId": 301,
+        "color": 4,
+        "resolveExp": 50,
+        "name": "杠精罡气"
+      },
+      "302": {
+        "legacyId": 302,
+        "color": 4,
+        "resolveExp": 50,
+        "name": "摸鱼化劲"
+      },
+      "401": {
+        "legacyId": 401,
+        "color": 5,
+        "resolveExp": 50,
+        "name": "对穿肠文攻术"
+      },
+      "402": {
+        "legacyId": 402,
+        "color": 5,
+        "resolveExp": 50,
+        "name": "小强不死身"
+      },
+      "403": {
+        "legacyId": 403,
+        "color": 5,
+        "resolveExp": 50,
+        "name": "跑路草上飞"
+      },
+      "501": {
+        "legacyId": 501,
+        "color": 6,
+        "resolveExp": 50,
+        "name": "运气诀"
+      },
+      "601": {
+        "legacyId": 601,
+        "color": 7,
+        "resolveExp": 50,
+        "name": "珍·运气诀"
+      },
+      "602": {
+        "legacyId": 602,
+        "color": 7,
+        "resolveExp": 50,
+        "name": "珍·连环马后炮"
+      },
+      "603": {
+        "legacyId": 603,
+        "color": 7,
+        "resolveExp": 50,
+        "name": "珍·乾坤一掷"
+      },
+      "604": {
+        "legacyId": 604,
+        "color": 7,
+        "resolveExp": 50,
+        "name": "珍·因果律"
+      },
+      "605": {
+        "legacyId": 605,
+        "color": 7,
+        "resolveExp": 50,
+        "name": "珍·花开富贵掌"
+      },
+      "606": {
+        "legacyId": 606,
+        "color": 7,
+        "name": "珍·废话真经"
+      },
+      "608": {
+        "legacyId": 608,
+        "color": 7,
+        "name": "珍·双黄化赤诀"
+      },
+      "607": {
+        "legacyId": 607,
+        "color": 7,
+        "name": "珍·大力金刚腿"
+      }
+    },
+    "LegacyCreateLevelConf": {
+      "1": {
+        "levelId": 1,
+        "levelUpConsume": 1000,
+        "levelUpCoolDown": 5,
+        "createLegacyColor": [
+          1
+        ],
+        "createLegacyWeight": [
+          10000
+        ]
+      },
+      "2": {
+        "levelId": 2,
+        "levelUpConsume": 5000,
+        "levelUpCoolDown": 15,
+        "createLegacyColor": [
+          1,
+          2
+        ],
+        "createLegacyWeight": [
+          8000,
+          2000
+        ]
+      },
+      "3": {
+        "levelId": 3,
+        "levelUpConsume": 10000,
+        "levelUpCoolDown": 60,
+        "createLegacyColor": [
+          1,
+          2,
+          3
+        ],
+        "createLegacyWeight": [
+          6000,
+          2000,
+          2000
+        ]
+      },
+      "4": {
+        "levelId": 4,
+        "levelUpConsume": 20000,
+        "levelUpCoolDown": 600,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "createLegacyWeight": [
+          5400,
+          2500,
+          2000,
+          100
+        ]
+      },
+      "5": {
+        "levelId": 5,
+        "levelUpConsume": 50000,
+        "levelUpCoolDown": 3600,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "createLegacyWeight": [
+          5000,
+          2500,
+          2000,
+          500
+        ]
+      },
+      "6": {
+        "levelId": 6,
+        "levelUpConsume": 100000,
+        "levelUpCoolDown": 10800,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createLegacyWeight": [
+          4900,
+          2000,
+          2000,
+          1000,
+          100
+        ]
+      },
+      "7": {
+        "levelId": 7,
+        "levelUpConsume": 200000,
+        "levelUpCoolDown": 43200,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "createLegacyWeight": [
+          4200,
+          2000,
+          2000,
+          1500,
+          300
+        ]
+      },
+      "8": {
+        "levelId": 8,
+        "levelUpConsume": 500000,
+        "levelUpCoolDown": 86400,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "createLegacyWeight": [
+          3950,
+          1750,
+          2000,
+          1750,
+          500,
+          50
+        ]
+      },
+      "9": {
+        "levelId": 9,
+        "levelUpConsume": 1000000,
+        "levelUpCoolDown": 259200,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "createLegacyWeight": [
+          3550,
+          1500,
+          2250,
+          2000,
+          600,
+          100
+        ]
+      },
+      "10": {
+        "levelId": 10,
+        "levelUpConsume": 0,
+        "levelUpCoolDown": 0,
+        "createLegacyColor": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "createLegacyWeight": [
+          2899,
+          1250,
+          2500,
+          2250,
+          950,
+          150,
+          1
+        ]
+      }
+    },
+    "LegacyScheduleConf": {
+      "1": {
+        "id": 1,
+        "legacyWhiteListStart": 1768251600,
+        "legacyStart": 1768536000,
+        "legacyEnd": 1770911999,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601
+        ]
+      },
+      "2": {
+        "id": 2,
+        "legacyWhiteListStart": 1770930000,
+        "legacyStart": 1770955200,
+        "legacyEnd": 1773331199,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602
+        ]
+      },
+      "3": {
+        "id": 3,
+        "legacyWhiteListStart": 1773349200,
+        "legacyStart": 1773374400,
+        "legacyEnd": 1775750399,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603
+        ]
+      },
+      "4": {
+        "id": 4,
+        "legacyWhiteListStart": 1775768400,
+        "legacyStart": 1775793600,
+        "legacyEnd": 1778169599,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604
+        ]
+      },
+      "5": {
+        "id": 5,
+        "legacyWhiteListStart": 1778187600,
+        "legacyStart": 1778212800,
+        "legacyEnd": 1780588799,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "6": {
+        "id": 6,
+        "legacyWhiteListStart": 1780606800,
+        "legacyStart": 1780632000,
+        "legacyEnd": 1783007999,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "7": {
+        "id": 7,
+        "legacyWhiteListStart": 1783026000,
+        "legacyStart": 1783051200,
+        "legacyEnd": 1785427199,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "8": {
+        "id": 8,
+        "legacyWhiteListStart": 1785445200,
+        "legacyStart": 1785470400,
+        "legacyEnd": 1787846399,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "9": {
+        "id": 9,
+        "legacyWhiteListStart": 1787864400,
+        "legacyStart": 1787889600,
+        "legacyEnd": 1790265599,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "10": {
+        "id": 10,
+        "legacyWhiteListStart": 1790283600,
+        "legacyStart": 1790308800,
+        "legacyEnd": 1792684799,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "11": {
+        "id": 11,
+        "legacyWhiteListStart": 1792702800,
+        "legacyStart": 1792728000,
+        "legacyEnd": 1795103999,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "12": {
+        "id": 12,
+        "legacyWhiteListStart": 1795122000,
+        "legacyStart": 1795147200,
+        "legacyEnd": 1797523199,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "13": {
+        "id": 13,
+        "legacyWhiteListStart": 1797541200,
+        "legacyStart": 1797566400,
+        "legacyEnd": 1799942399,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "14": {
+        "id": 14,
+        "legacyWhiteListStart": 1799960400,
+        "legacyStart": 1799985600,
+        "legacyEnd": 1802361599,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "15": {
+        "id": 15,
+        "legacyWhiteListStart": 1802379600,
+        "legacyStart": 1802404800,
+        "legacyEnd": 1804780799,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "16": {
+        "id": 16,
+        "legacyWhiteListStart": 1804798800,
+        "legacyStart": 1804824000,
+        "legacyEnd": 1807199999,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "17": {
+        "id": 17,
+        "legacyWhiteListStart": 1807218000,
+        "legacyStart": 1807243200,
+        "legacyEnd": 1809619199,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "18": {
+        "id": 18,
+        "legacyWhiteListStart": 1809637200,
+        "legacyStart": 1809662400,
+        "legacyEnd": 1812038399,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "19": {
+        "id": 19,
+        "legacyWhiteListStart": 1812056400,
+        "legacyStart": 1812081600,
+        "legacyEnd": 1814457599,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "20": {
+        "id": 20,
+        "legacyWhiteListStart": 1814475600,
+        "legacyStart": 1814500800,
+        "legacyEnd": 1816876799,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "21": {
+        "id": 21,
+        "legacyWhiteListStart": 1816894800,
+        "legacyStart": 1816920000,
+        "legacyEnd": 1819295999,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "22": {
+        "id": 22,
+        "legacyWhiteListStart": 1819314000,
+        "legacyStart": 1819339200,
+        "legacyEnd": 1821715199,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "23": {
+        "id": 23,
+        "legacyWhiteListStart": 1821733200,
+        "legacyStart": 1821758400,
+        "legacyEnd": 1824134399,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "24": {
+        "id": 24,
+        "legacyWhiteListStart": 1824152400,
+        "legacyStart": 1824177600,
+        "legacyEnd": 1826553599,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      },
+      "25": {
+        "id": 25,
+        "legacyWhiteListStart": 1826571600,
+        "legacyStart": 1826596800,
+        "legacyEnd": 1828972799,
+        "seasonLegacyIds": [
+          1,
+          2,
+          101,
+          102,
+          201,
+          202,
+          301,
+          302,
+          401,
+          402,
+          403,
+          501,
+          601,
+          602,
+          603,
+          604,
+          605
+        ]
+      }
+    },
+    "LegacyChargeReward": {
+      "1": {
+        "id": 1,
+        "vipSpend": 0,
+        "exchangeIfUnlock": 0
+      },
+      "2": {
+        "id": 2,
+        "vipSpend": 3000,
+        "exchangeIfUnlock": 0
+      },
+      "3": {
+        "id": 3,
+        "vipSpend": 8800,
+        "exchangeIfUnlock": 1
+      },
+      "4": {
+        "id": 4,
+        "vipSpend": 15800,
+        "exchangeIfUnlock": 1
+      }
+    }
+  },
+  "liveSupplements": [
+    {
+      "roleId": "868211",
+      "serverId": 26501,
+      "legacyId": 608,
+      "quality": 7,
+      "source": "native client details 20261029 rare608-native.png: name prefix 珍, attack 10000000 and HP 200000000; classification only, resolve cost remains unknown"
+    }
+  ],
+  "liveSupplement": {
+    "roleId": "900021518",
+    "serverId": 30501,
+    "legacyId": 606,
+    "quality": 7,
+    "source": "native client details screenshot 20261028, name prefix 珍 and max attack 10000000 HP 200000000; only classification, no invented resolve cost"
+  }
+}

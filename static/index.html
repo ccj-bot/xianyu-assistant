@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>咸鱼托管台</title><link rel="stylesheet" href="/static/style.css">
+<script src="/static/provider-view.js" defer></script>
+<script src="/static/battle-view.js" defer></script>
+<script src="/static/arena-view.js" defer></script>
+<script src="/static/progression-view.js" defer></script>
+<script src="/static/account-editor.js" defer></script>
+<script src="/static/lineup-view.js" defer></script>
+<script src="/static/pet-view.js" defer></script>
+<script src="/static/assets-view.js" defer></script>
+<script src="/static/growth-view.js" defer></script>
+<script src="/static/weekly-view.js" defer></script>
+<script src="/static/redeem-view.js" defer></script>
+<script src="/static/modules-view.js" defer></script>
+<script src="/static/workflow-view.js" defer></script>
+<script src="/static/items-view.js" defer></script>
+<script src="/static/round-rewards-view.js" defer></script>
+<script src="/static/onboarding-view.js" defer></script>
+<script src="/static/shared-salt-view.js" defer></script>
+<script src="/static/account-status-view.js" defer></script>
+<script src="/static/today-view.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside><div class="brand"><span class="logo">鱼</span><div>咸鱼托管台<small>多端账号托管</small></div></div><div class="provider-navigation" aria-label="游戏端页面">
+<a href="/" data-provider-link="overview">工作台</a><a href="/game/cs" data-provider-link="cs">创世</a><a href="/game/wushuang" data-provider-link="wushuang">无双</a><a href="/game/dream" data-provider-link="dream">梦想</a><a href="/game/dianfeng" data-provider-link="dianfeng">巅峰</a></div><nav aria-label="主导航"><a href="#accounts" class="active">账号与分组</a><a href="#activeJobs">任务进度</a><a href="#progression">主线与功法</a><a href="#arena">竞技场冲榜</a><a href="#redemption">批量兑换码</a><a href="#dailyChecklist">日常托管</a><a href="#weekly">周活动</a><a href="#items">使用道具</a><a href="#salt">盐场跟随</a><a href="#history">执行记录</a></nav><div class="aside-bottom"><span class="dot" id="connectionDot"></span><span id="connection">正在连接服务器</span><small>服务器在线托管</small></div></aside>
+<main>
+<div class="mobile-provider-navigation" aria-label="切换游戏端"><a href="/" data-provider-link="overview">工作台</a><a href="/game/cs" data-provider-link="cs">创世</a><a href="/game/wushuang" data-provider-link="wushuang">无双</a><a href="/game/dream" data-provider-link="dream">梦想</a><a href="/game/dianfeng" data-provider-link="dianfeng">巅峰</a></div>
+<header><div><div class="eyebrow">多账号托管</div><h1 id="pageTitle">各游戏端独立管理</h1><p id="pageIntro">进入相应游戏端管理账号和任务。</p><div id="accountContext" hidden><a id="accountBack" href="#">← 返回本端账号</a><label>当前账号<select id="accountPicker" aria-label="切换当前账号"></select></label></div></div><button class="primary" id="addAccount">＋ 添加账号</button></header>
+
+<section class="card account-workspace" id="accountWorkspace" hidden>
+<div class="account-status-line"><span id="accountLoginStatus" class="badge"></span><span id="accountSigninStatus" class="badge"></span><span id="accountLastCheck" class="muted"></span></div>
+<div class="account-quick-actions" id="accountQuickActions"><button id="editCurrentAccount" type="button">编辑备注与分组</button><button id="refreshAccountStatus" type="button">核对连接与签到</button><button id="accountRelogin" type="button" hidden>重新登录</button></div>
+<p id="accountPageError" class="muted" role="status" hidden></p>
+</section>
+<section class="stats"><div><span>管理账号</span><b id="total">0</b></div><div><span>可用账号</span><b id="verified">0</b></div><div><span>进行中的任务</span><b id="running">0</b></div><div><span>同时执行</span><b id="concurrencyLimit">—</b></div></section>
+
+<section class="card provider-landing" id="providerLanding"><div class="section-heading"><div><h2>进入游戏端</h2><p>每个端有独立的账号、任务、码库与定时设置。</p></div></div>
+<div class="provider-cards"><a href="/game/cs"><b>创世</b><small>进入创世管理页 →</small></a><a href="/game/wushuang"><b>无双</b><small>进入无双管理页 →</small></a><a href="/game/dream"><b>梦想</b><small>进入梦想管理页 →</small></a><a href="/game/dianfeng"><b>巅峰</b><small>进入巅峰管理页 →</small></a></div>
+<p class="muted" id="providerOverviewNote">盐场多号在下方统一操作，其他功能进入账号界面。</p></section>
+<details class="card today-workspace" id="todayWorkspace" open><summary>今日完成情况</summary><div class="today-controls"><select id="todayGame" aria-label="今日任务游戏端"></select><select id="todayGroup" aria-label="今日任务分组"></select><button id="todaySelectAll" type="button">全选当前列表</button><button id="todayRunMissing" type="button" class="primary">执行未完成签到与领奖</button><button id="todayRetry" type="button">重试失败项</button><button id="todayRunWorkflow" type="button">执行所选日常清单</button></div><p id="todayStatus" class="muted" role="status"></p><div id="todayRows" class="today-rows"></div></details>
+<section class="card global-salt-workspace" id="globalSaltWorkspace" hidden>
+<div class="section-heading"><div><h2>全端盐场工作台</h2><p>创世、梦想、巅峰账号放在一起看，可同时启动；掉线号可单独重连检查。</p></div><div class="global-salt-actions"><button id="globalSaltRefresh" type="button">刷新状态</button><button id="globalSaltSelectAll" type="button">全选可用号</button><button id="globalSaltSelectRunning" type="button">选择运行中</button><button id="globalSaltReconnect" type="button">重连检查掉线号</button><button id="globalSaltStart" type="button" class="primary">启动所选账号</button><button id="globalSaltStop" type="button">停止所选任务</button></div></div>
+<p id="globalSaltStatus" class="muted" role="status">正在读取盐场账号…</p>
+<div class="global-salt-filters"><label>游戏端<select id="globalSaltProvider" aria-label="盐场游戏端"><option value="">全部端</option></select></label><label>俱乐部分组<select id="globalSaltGroup" aria-label="盐场俱乐部分组"><option value="">全部分组</option></select></label><span class="muted">一个俱乐部放一个组，在对应端的账号列表中分组。</span></div>
+<details id="globalSaltGroupConfig" class="salt-group-editor" hidden><summary>整组盐场配置</summary><div class="salt-group-fields"><label>行动方式<select id="saltGroupMode"><option value="follow">跟随同俱乐部成员</option><option value="random">随机刨地</option><option value="avoid">避战刨地</option><option value="direct">前往指定地块</option></select></label><label id="saltGroupLeaderField">跟随成员<select id="saltGroupLeader"></select></label><label id="saltGroupDestinationField" hidden>目标地块<input id="saltGroupDestination" placeholder="例如 34,10 或 高山12" maxlength="40"></label><label>到达后<select id="saltGroupAttack"><option value="auto">自动刨地 / 点人</option><option value="none">仅移动</option><option value="building">刨地</option><option value="player">点人</option></select></label><label><input id="saltGroupSpeed" type="checkbox">连续金砖加速</label><button id="saltGroupRead" type="button">读取本组俱乐部名单</button><button id="saltGroupSave" type="button" class="primary">保存整组配置</button></div><p class="muted" id="saltGroupNote" role="status">保存后下次启动生效，当前运行中的任务继续使用原配置。</p></details>
+<div id="globalSaltRows" class="global-salt-rows"></div>
+</section>
+<div class="primary-workspace">
+<section class="card" id="accounts"><div class="section-heading"><div><h2>账号与分组</h2><p id="selectedCount">未选择账号</p></div><div class="filters"><select id="gameFilter" aria-label="筛选游戏服"><option value="">全部游戏服</option><option>创世</option><option>无双</option><option>梦想</option><option>巅峰</option></select><select id="regionFilter" aria-label="筛选区服"><option value="">全部区服</option></select><select id="groupFilter" aria-label="筛选分组"><option value="">全部分组</option></select></div></div>
+<div class="toolbar"><label><input type="checkbox" id="selectAll"> 选择当前列表</label><div class="account-group-actions"><input id="groupBatchName" list="groupBatchOptions" maxlength="50" placeholder="输入分组名"><datalist id="groupBatchOptions"></datalist><button id="groupAdd" type="button">添加分组</button><button id="groupBatchSave">移入分组</button><button id="probe">验证连接</button><button id="daily" class="primary">基础领奖</button><button id="dailyRewards">签到与卡福利</button></div></div>
+<div class="table-wrap account-table-scroll" tabindex="0" aria-label="账号列表，可滚动查看更多账号"><table><thead><tr><th></th><th>账号备注</th><th>游戏服 / 区服 / 分组</th><th>角色</th><th>连接状态</th><th></th></tr></thead><tbody id="accountRows"></tbody></table></div><div id="empty" class="empty"><div class="empty-icon">鱼</div><h3>添加游戏账号</h3><p>登录后即可管理账号。</p><button id="addFirst">添加第一个账号</button></div>
+<p class="account-list-hint muted">先输入组名点“添加分组”，再勾选账号移入；未分组账号都在默认分组。</p></section>
+<section class="card" id="activeJobs"><div class="section-heading"><div><h2>任务进度</h2><p>运行中的任务和最近一次结果。</p></div></div><div id="jobRows" class="job-list"><p class="muted">暂无任务</p></div></section>
+</div>
+<section class="card module-overview" id="moduleOverview" aria-labelledby="moduleOverviewTitle">
+<div class="section-heading"><div><h2 id="moduleOverviewTitle">常用功能</h2><p>选择功能，按当前勾选账号执行。</p></div><span class="badge" id="moduleOpenCount">0 个展开</span></div>
+<div class="module-overview-grid">
+<button type="button" class="module-overview-item" data-open-module="growth" aria-controls="growth" aria-expanded="false"><span><b>战斗养成</b><small>洗练、宠物、玩具、升星与鱼灵</small></span><span aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="progression" aria-controls="progression" aria-expanded="false"><span><b>主线与功法</b><small>推关与挂机残卷</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="arena" aria-controls="arena" aria-expanded="false"><span><b>竞技场冲榜与守榜</b><small>逐号目标、自动补榜、22点结束</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="dailyChecklist" aria-controls="dailyChecklist" aria-expanded="false"><span><b>日常托管</b><small>日常任务与定时</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="weekly" aria-controls="weekly" aria-expanded="false"><span><b>周活动</b><small>宝箱周、招募周</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="items" aria-controls="items" aria-expanded="false"><span><b>使用道具</b><small>按数量使用</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="assets" aria-controls="assets" aria-expanded="false"><span><b>装备背包</b><small>物品、词条、鱼灵与宠物</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="redemption" aria-controls="redemption" aria-expanded="false"><span><b>兑换码</b><small>批量兑换</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="battle" aria-controls="battle" aria-expanded="false"><span><b>战斗状态</b><small>竞技场与爬塔</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+<button type="button" class="module-overview-item" data-open-module="salt" aria-controls="salt" aria-expanded="false"><span><b>盐场行动</b><small>跟随、随机刨地与避战返营</small></span><span class="module-overview-arrow" aria-hidden="true">↗</span></button>
+</div></section>
+<div class="module-stack">
+<details class="card module-panel" id="growth" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>战斗养成</b><small>装备、宠物、玩具、武将与鱼灵分模块操作</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content">
+<div class="section-heading"><h2>战斗养成</h2><button id="growthRead" type="button">刷新本号状态</button></div>
+<div class="growth-fields">
+<label class="field">账号<select id="growthAccount" aria-label="养成账号"></select></label>
+<label class="field">模块<select id="growthModule" aria-label="养成模块"><option value="equipment">装备洗练</option><option value="pets">宠物养成</option><option value="toys">玩具</option><option value="heroes">武将星级</option><option value="fish">鱼灵</option><option value="fishRefine">鱼灵属性洗练</option><option value="petRefine">宠物洗练</option></select></label>
+<label class="field growth-target">目标<select id="growthTarget" aria-label="养成目标"></select></label>
+<label class="field">操作<select id="growthOperation" aria-label="养成操作"></select></label>
+<label class="field" id="growthStepsLabel">最多次数<input id="growthSteps" type="text" inputmode="numeric" value="1" aria-label="养成最多次数"></label>
+<label class="field" id="growthSlotLabel" hidden>词条槽位<select id="growthSlot"></select></label>
+<label class="field" id="growthHeroLabel" hidden>装备到武将<select id="growthHero"></select></label>
+<label class="field" id="growthSkillLabel" hidden>被动技能<select id="growthSkill"></select></label>
+</div>
+<div id="growthRefineSettings" class="growth-refine-settings">
+<div class="growth-fields">
+<label class="field">目标属性<select id="growthAttr" aria-label="洗练目标属性"></select></label>
+<label class="field">最低颜色<select id="growthMinColor"><option value="1">白</option><option value="2">绿</option><option value="3">蓝</option><option value="4">紫</option><option value="5">橙</option><option value="6" selected>红</option><option value="7">金</option></select></label>
+<label class="field">最低数值<input id="growthMinValue" type="text" inputmode="decimal" value="0"></label>
+<label class="field" id="growthCountLabel">目标条数<input id="growthTargetCount" type="text" inputmode="numeric" value="1"></label>
+</div>
+<div class="growth-flags"><label id="growthAutoLockLabel"><input id="growthAutoLock" type="checkbox">命中词条自动锁定</label><label><input id="growthOverwriteHigh" type="checkbox">允许覆盖未锁定的橙、红属性或候选</label></div>
+</div>
+<p id="growthHint" class="muted"></p><p class="muted">按当前已有材料执行，每次使用和升级的费用由游戏结算，本次实际消耗会列在下方。</p>
+<div class="growth-actions"><button id="growthRun" type="button" class="primary">执行</button><button type="button" data-open-module="dailyChecklist">日常任务</button><button type="button" data-open-module="weekly">周活动</button><button type="button" data-open-module="arena">竞技场</button></div>
+<p id="growthStatus" class="muted" role="status"></p><button id="growthReview" type="button" hidden>已核对结果，结束上次操作</button><div id="growthCurrent" class="growth-current" aria-live="polite"></div>
+</div></details>
+
+
+
+<details class="card module-panel" id="arena" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>竞技场冲榜</b><small>历史胜绩优先，无战绩时切磋筛选</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div id="arenaEditor"></div><p class="muted"><a href="#battle">查看当前排名与战报</a></p></div>
+</details>
+<details class="card module-panel" id="progression" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>主线与功法</b><small>按目标逐关推进，通关8000关后读取功法</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content">
+<div id="bootstrapControls" hidden><div class="progression-controls"><button id="bootstrapCycle" type="button" class="primary">循环养成功法号</button><button id="bootstrapPrepare" type="button" class="primary">一键起号到80亿</button><button id="bootstrapRead" type="button">刷新起号进度</button></div><p class="muted">循环领取活动、通行证奖励，爬塔、使用道具后继续提升。每轮通行证金砖上限50万，保留7万；资源礼包使用已有积分，上限230，保留576供功法礼包。养成到80亿即停止；手动打开游戏推过8000关后，回来刷新进度，再按需抽功法。</p></div>
+<div id="dreamFarmControls" hidden><h3>功法号全流程</h3><p class="muted">选好账号，一次启动。服务器依次兑换、领奖、循环养成、补强、原生推关、领取残卷礼包、只留珍抽取。抽功法由服务器代码执行，无需模拟器；游戏客户端仅用于主线推关。关闭本页后继续运行。批量养成最多同时处理2个号，为手动操作保留一个名额；同一个号仍按顺序执行。</p><div class="progression-controls"><button id="dreamFarmStart" type="button" class="primary">一键全流程</button><button id="dreamFarmPause" type="button">暂停全流程</button><button id="dreamFarmResume" type="button">继续全流程</button><button id="dreamFarmStop" type="button">停止全流程</button></div><details><summary>新增账号并自动起号</summary><div class="progression-controls"><label class="field">新增数量<input id="dreamFarmNewCount" type="number" min="1" max="50" value="1"></label><label class="field">梦想区服ID<input id="dreamFarmRegion" type="number" value="26501"></label><label class="field">放入分组<input id="dreamFarmGroup" value="梦想1区功法号"></label><button id="dreamFarmNew" type="button">新增并启动全流程</button></div><p class="muted">26501为梦想一区。仅使用游戏内资源与积分；注册限流时自动等待，不重复创建账号。</p><p id="dreamFarmBatchStatus" class="muted"></p></details><p id="dreamFarmStatus" class="muted" role="status"></p></div>
+<h3>主线推关</h3><p class="muted">目标按已通关数计算，遇到失败或未确认的结果会停下。</p>
+<div class="progression-controls"><label class="field">目标已通关数<input id="mainlineTargetCompleted" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" value="10000" aria-label="主线目标已通关数"></label><button id="mainlineRead" type="button">读取主线</button><button id="mainlineRun" type="button" class="primary">按目标推关</button></div>
+<div class="progression-cultivation"><h3>功法</h3><p class="muted">梦想需主公6000级、通关8000关。先准备10级丹炉，再按抽数抽取；10级抽到珍的单次概率为0.01%。</p><div class="progression-controls"><label class="field">抽取上限<input id="legacyDrawCount" type="text" inputmode="numeric" value="100000" aria-label="10级后功法抽数"></label><button id="cultivationDraw" type="button" class="primary">一键抽功法</button><button id="cultivationRead" type="button">读取功法</button><button id="cultivationClaim" type="button">领取挂机残卷</button></div><details class="legacy-draw-settings"><summary>丹炉与材料设置</summary><div class="progression-controls"><label class="field">准备抽数上限<input id="legacyPreparationDraws" type="text" inputmode="numeric" value="20000" aria-label="丹炉准备抽数上限"></label><label class="field">钻石加速上限<input id="legacyDiamondBudget" type="text" inputmode="numeric" value="70000" aria-label="丹炉钻石加速预算"></label><label class="field">换经验残卷上限<input id="legacyExchangeBudget" type="text" inputmode="numeric" value="3000000" aria-label="换经验残卷上限"></label></div><div class="legacy-draw-flags"><label><input id="legacyAutoPrepare" type="checkbox" checked>自动准备10级丹炉</label><label><input id="legacyStopOnRare" type="checkbox" checked>抽到珍后停止</label><label><input id="legacyExchangeExp" type="checkbox" checked>有资格时优先用残卷换经验</label><label><input id="legacyKeepOnlyRare" type="checkbox" checked>只留珍，其他功法分解后继续抽</label><label><input id="legacyResolveNew" type="checkbox" checked>背包满时分解本轮新出的绿、蓝、紫、橙功法</label></div><p class="muted">准备抽数另计，自动保留10级后抽取的残卷。只留珍模式会整理已有和新出的非珍功法；锁定、装备中的功法会保留。关闭后仅在背包满时整理本轮低品质功法。</p></details></div>
+<p id="progressionStatus" class="muted" role="status"></p><div id="progressionRows" class="progression-records" aria-live="polite"></div>
+</div></details>
+<details class="card module-panel" id="dailyChecklist" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>日常托管</b><small>领奖、卡福利、周活动与定时</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content">
+<div class="section-heading"><div><h2>日常托管</h2><p>配置每个账号的日常步骤，再按各号已保存的清单执行。</p></div><button id="workflowRun" class="primary" disabled>执行所选账号清单</button></div>
+<div class="workflow-editor">
+<label class="field">编辑账号<select id="workflowAccount" aria-label="编辑哪个账号的日常托管"></select></label>
+<fieldset class="workflow-steps"><legend>执行步骤</legend><label><input type="checkbox" id="workflowBase" checked> 基础领奖</label><label><input type="checkbox" id="workflowRewards" checked> 签到与卡福利</label><label><input type="checkbox" id="workflowAssets"> 同步装备与背包</label><label><input type="checkbox" id="workflowItems"> 同步道具库存</label><label><input type="checkbox" id="workflowBattle"> 读取战斗状态（创世/无双）</label></fieldset>
+<label class="field">周活动<select id="workflowWeekly"><option value="none">不加入周活动</option><option value="read">只读取进度</option><option value="run">推进至目标（消耗材料）</option></select></label>
+<fieldset class="workflow-order"><legend>执行顺序</legend><ol id="workflowOrderList" aria-label="日常清单执行顺序"></ol></fieldset>
+<fieldset id="workflowWeeklyOptions" class="workflow-weekly-options" hidden><legend>周活动范围</legend><label><input id="workflowRecruit" type="checkbox" checked> 招募周</label><label><input id="workflowBox" type="checkbox" checked> 宝箱周</label><label class="field">目标轮次<select id="workflowTargetRounds"><option value="">本期全部轮次</option><option value="1">完成至第1轮</option><option value="2">完成至第2轮</option><option value="3">完成至第3轮</option><option value="4">完成至第4轮</option><option value="5">完成至第5轮</option></select></label></fieldset>
+<div class="workflow-schedule"><label><input id="workflowScheduleEnabled" type="checkbox"> 每天按此清单执行</label><label>北京时间 <input id="workflowScheduleTime" type="time" value="08:05" aria-label="日常托管执行时间，北京时间"></label></div>
+<p id="workflowMaterialNote" class="muted" hidden>推进周活动会使用已有招募令和宝箱。</p>
+<p id="workflowScope" class="muted" role="status"></p>
+<div class="workflow-actions"><button id="workflowSave" disabled>保存此号清单</button><button id="workflowApply" disabled>应用到上方勾选账号</button></div>
+</div>
+<p id="workflowStatus" class="muted" role="status">清单功能等待服务器接入。</p>
+<div id="workflowRows" class="workflow-list" aria-live="polite"></div>
+<details class="account-help" id="accountWelfarePanel"><summary>签到、卡福利与任务档位</summary><div class="toolbar"><button id="rewardsRead" disabled>刷新福利</button></div><div id="rewardsRows" class="rewards-list" aria-live="polite"></div></details>
+<details class="account-help"><summary>领奖内容</summary><div class="card-foot">基础领奖包含邮件附件、挂机奖励、俱乐部签到。“签到与卡福利”包含充值页内的每日签到，以及尊享特权中可领取的福利卡、周卡、月卡、终身卡。</div></details>
+<details class="account-help secondary-panel" id="schedule">
+<summary class="module-summary"><span class="module-summary-copy"><b>分组定时</b><small>按分组每天执行</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>分组定时</h2><p>按北京时间执行，只处理已验证且支持基础领奖的账号。</p></div></div><form id="scheduleForm"><div class="schedule-line"><label class="switch-label"><input type="checkbox" id="scheduleEnabled"> 启用定时</label><input type="time" id="scheduleTime" value="08:05" aria-label="每天执行时间"></div><label class="field">执行分组<select id="scheduleGroup"><option>全部</option></select></label><button type="submit">保存定时设置</button></form></div>
+</details></div></details>
+<details class="card module-panel" id="redemption" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>批量兑换码</b><small>各端码库独立保存，逐号查看结果</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>批量兑换码</h2><p>填写兑换码后批量执行。</p></div><button id="redeemRun" class="primary">为所选账号兑换</button></div><div class="redeem-controls"><label class="field">游戏端<select id="redeemProvider"><option value="cs">创世</option><option value="wushuang">无双</option><option value="dream">梦想</option><option value="dianfeng">巅峰</option></select></label><label class="field redeem-code-field">兑换码（每行一个）<textarea id="redeemCodes" rows="5" maxlength="32000" spellcheck="false"></textarea></label><button id="redeemSave">保存本端码库</button></div><p id="redeemStatus" class="muted" role="status"></p><div id="redeemRows" class="redeem-list" aria-live="polite"></div></div>
+</details>
+<details class="card module-panel" id="weekly" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>宝箱周与招募周</b><small>各号当前进度、目标与材料状态</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>宝箱周与招募周</h2><p>按所选账号各自的本期活动和真实进度执行，目标轮数包含已经完成的轮次。</p></div><div class="weekly-actions"><button id="weeklyRead">读取周活动</button><button id="weeklyFill">补齐当前轮</button><button id="weeklyRun" class="primary">按目标自动完成</button></div></div><div class="weekly-options"><label class="switch-label"><input id="weeklyRecruit" type="checkbox" checked> 招募周</label><label class="switch-label"><input id="weeklyBox" type="checkbox" checked> 宝箱周</label><label class="field">本期完成目标<select id="weeklyTargetRounds"><option value="">本期全部轮次</option><option value="1">完成至第1轮</option><option value="2">完成至第2轮</option><option value="3">完成至第3轮</option><option value="4">完成至第4轮</option><option value="5">完成至第5轮</option></select></label></div><p class="muted">目标包含已完成轮次；“补齐当前轮”只完成当前一轮。</p><div id="weeklyRows" class="weekly-list" aria-live="polite"><p class="muted">勾选上方账号，先读取本期宝箱周和招募周。</p></div></div>
+<details class="round-rewards-panel"><summary>领取轮次自选奖励</summary><div class="round-rewards-content"><div class="section-heading"><p>选择奖励和领取轮数。</p><div class="weekly-actions"><button id="roundRewardsRead">读取轮次奖励</button><button id="roundRewardsClaim" class="primary" disabled>领取所选奖励</button></div></div><p id="roundRewardsStatus" class="muted" role="status"></p><div id="roundRewardsRows" class="round-rewards-list"></div></div></details></details>
+<details class="card module-panel" id="items" data-module-panel><summary class="module-summary"><span class="module-summary-copy"><b>使用道具</b><small>按每号用量执行</small></span><span class="module-summary-state" data-module-state>展开</span></summary><div class="module-content">
+<div class="section-heading"><div><h2>使用道具</h2><p>快捷招募可直接执行，自定义数量也会自动读取库存。</p></div><div class="items-actions"><button id="itemsRead">刷新库存</button><button id="itemsRepeat" type="button" disabled>再执行一次</button><button id="itemsRun" class="primary" disabled>使用已选道具</button></div></div>
+<div id="itemsQuick" class="item-quick-actions" aria-label="快捷招募"></div><div id="itemsProgress" class="item-progress" role="status" hidden></div>
+<label class="field">编辑账号<select id="itemsAccount"></select></label><p id="itemsStatus" class="muted" role="status">等待道具状态。</p><div id="itemsRows" class="items-list"></div><p id="itemsScope" class="muted" role="status"></p></div></details>
+<details class="card module-panel" id="assets" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>装备、鱼灵与背包</b><small>库存、鱼灵和装备</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>装备、鱼灵与背包</h2><p>勾选上方账号批量读取，逐号查看状态；洗练目标按每件装备分别保存。</p></div><button id="assetsRead">读取所选账号</button></div><div class="asset-filters"><label class="field">查看账号<select id="assetAccount"></select></label><label class="field">查看内容<select id="assetKind"><option value="items">背包物品</option><option value="fish">鱼灵与装备关系</option><option value="pets">宠物状态与词条</option><option value="refining">装备洗练与目标</option><option value="lineup">阵容快照与预览</option></select></label><label class="field">搜索<input id="assetSearch" type="search" placeholder="名称、物品或武将 ID"></label></div><p id="assetStatus" class="muted" role="status"></p><div id="assetRows" class="asset-body"></div><button id="assetsMore" hidden>显示更多</button></div>
+</details>
+
+<details class="card module-panel" id="battle" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>竞技场与爬塔状态</b><small>读取排名、阵容战力与战报</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>竞技场与爬塔</h2><p>查看排名、竞技阵容战力与最近战报。</p></div><button id="battleReadPanel">读取所选账号</button></div><div id="battleRows" class="job-list"><p class="muted">选择账号后读取状态</p></div></div>
+</details>
+
+<details class="card module-panel" id="salt" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>盐场逐号配置</b><small>各号选择跟随、随机或避战刨地</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>盐场逐号配置</h2><p>各号可跟随、随机刨地、避战刨地或指定地块。避战遇敌换点，无安全目标回本方大本营；开场20分钟内不进其他俱乐部大本营。</p></div></div><div id="saltConfigs" class="salt-config-list" aria-label="各账号盐场跟随配置"><p class="muted">接入并验证账号后，读取俱乐部名单、选择跟随成员或目标地块并保存。</p></div><div class="salt-controls"><p id="saltSelectionNote" class="muted" role="status">先逐号保存盐场配置，再勾选账号批量启动。</p><div class="salt-batch-actions"><button id="saltProbe">读取所选账号盐场</button><button id="saltFollow" class="primary">按各号配置启动</button></div></div><p class="muted">各号按配置行军、连续金砖加速，到达后执行所选行动。自动布阵进场，免费复活就绪后保留阵容重新布阵；暂停、停止在当前任务中操作，本场结束后自动停止。</p><div id="saltRows" class="job-list"><p class="muted">选择账号后读取盐场状态</p></div></div>
+</details>
+
+
+<details class="card module-panel" id="history" data-module-panel>
+<summary class="module-summary"><span class="module-summary-copy"><b>执行记录</b><small>最近任务与结果</small></span><span class="module-summary-state" data-module-state>展开</span></summary>
+<div class="module-content"><div class="section-heading"><div><h2>执行记录</h2><p></p></div><button id="refresh">刷新</button></div><div id="events" class="event-list"><p class="muted">还没有执行记录</p></div></div>
+</details>
+</div>
+<footer>咸鱼托管台</footer>
+</main>
+<dialog id="accountDialog"><form id="accountForm"><div class="dialog-title"><h2>接入账号</h2><button type="button" id="closeDialog" aria-label="关闭">×</button></div><p class="muted">选择区服和已有角色，或注册一个新的游戏账号。</p><label class="field">接入方式<select id="loginMode"><option value="login">创世 · 正常登录</option><option value="wushuang">无双 · 正常登录</option><option value="dream">梦想 · 正常登录</option><option value="dream_register">梦想 · 注册新账号</option><option value="dianfeng">巅峰 · 正常登录</option><option value="dianfeng_register">巅峰 · 注册新账号</option><option value="session">导入已有会话</option></select></label><div class="two-fields"><label class="field">账号备注<input id="label" maxlength="80" required placeholder="例如：创世1 · 小号01"></label><label class="field">分组<input id="group" maxlength="50" value="默认分组" required></label></div><div id="loginFields"><label class="field">游戏账号<input id="username" autocomplete="username" maxlength="64"></label><label class="field">游戏密码<input id="password" type="password" autocomplete="current-password" maxlength="128"></label><div id="regionField" hidden><label class="field">游戏区服<select id="regionSelect"><option value="">请读取区服列表</option></select></label><button type="button" id="loadRegions">重新读取区服</button><p id="regionStatus" class="muted" role="status"></p></div><label class="field" id="serverField">角色区服 ID（由已有角色选择自动填写）<input id="serverId" type="number" min="1" placeholder="同账号其他角色可分别填写已有区服 ID"></label><div class="captcha-line" id="captchaLine"><input id="captcha" inputmode="numeric" maxlength="6" placeholder="图片验证码" aria-label="图片验证码"><img id="captchaImage" alt="点击刷新加载验证码"><button type="button" id="newCaptcha">刷新</button></div><div id="existingRoleField" hidden><button type="button" id="loadExistingRoles">读取已有角色</button><label class="field">选择已有角色<select id="existingRoleSelect"><option value="">先读取，再明确选择角色</option></select></label><p id="existingRoleStatus" class="muted" role="status"></p></div><p id="loginHelp" class="muted"></p><p class="muted">同一角色请避免同时在模拟器和服务器登录。</p></div><div id="registrationFields" hidden><label class="field">确认密码<input id="confirmPassword" type="password" autocomplete="new-password" maxlength="128"></label><div class="captcha-line"><input id="registrationCode" inputmode="numeric" maxlength="32" placeholder="图片验证码" aria-label="注册图片验证码"><img id="registrationCaptchaImage" alt="注册验证码"><button type="button" id="newRegistrationCaptcha">刷新</button></div><label class="field">代理码<input id="agentCode" maxlength="64" placeholder="填写本端代理码"></label><p id="registrationStatus" class="muted" role="status"></p></div><div id="sessionFields" hidden><label class="field">游戏服<select id="game"><option>创世</option><option>无双</option><option>梦想</option><option>巅峰</option></select></label><label class="field">游戏 WebSocket 地址<input id="url" type="password" autocomplete="off" placeholder="ws://…/agent?p=…&amp;e=…"></label><label class="field">角色会话（地址已含 p 参数时可留空）<textarea id="roleToken" rows="3" autocomplete="off" spellcheck="false"></textarea></label><div class="two-fields"><p class="muted">数据格式由所选游戏端自动适配。</p><label class="field">握手版本<select id="connVer"><option value="0">默认</option><option value="2">2</option><option value="3">3</option></select></label></div><p class="muted">创世、无双和梦想使用各自的连接格式。导入后先验证真实角色；可用任务取决于该端的适配进度。</p></div><p id="formStatus" role="status"></p><div class="dialog-actions"><button type="submit" class="primary" id="submitAccount">登录并验证</button></div></form></dialog>
+<dialog id="editAccountDialog"><form id="editAccountForm"><div class="dialog-title"><h2>编辑账号备注</h2><button type="button" id="closeEditAccount" aria-label="关闭备注编辑">×</button></div><p id="editAccountIdentity" class="muted"></p><label class="field">账号备注<input id="editAccountLabel" maxlength="80" required placeholder="例如：盐场二队 · 小号03"></label><label class="field">分组<input id="editAccountGroup" maxlength="50" required></label><p id="editAccountStatus" class="form-status" role="status"></p><div class="dialog-actions"><button type="submit" id="saveAccountMetadata" class="primary">保存备注</button></div></form></dialog>
+<dialog id="refineRuleDialog"><form id="refineRuleForm">
+<div class="dialog-title"><h2>此件装备的洗练目标</h2><button type="button" id="closeRefineRule" aria-label="关闭洗练目标">×</button></div>
+<p id="refineRuleIdentity" class="muted"></p><p class="muted">所有目标同时满足才算达标，目标总条数最多五条。保留现有锁定词条。</p>
+<div id="refineTargets"></div><button type="button" id="addRefineTarget">＋ 增加目标属性</button>
+<p class="muted">数值比例表示词条接近满值的程度。填写比例并选择最低品质时，两项须同时满足；选择“不限品质”则按比例筛选。</p>
+<div class="refine-options"><label class="switch-label"><input id="refineAutoLock" type="checkbox">命中的目标词条自动锁定，按所需条数保留</label></div>
+<div class="two-fields refine-budgets">
+<label class="field">最多洗练次数<input id="refineMaxAttempts" type="number" min="1" max="10000" required placeholder="填写本号次数上限"></label>
+<label class="field">普通材料预算<input id="refineMaterialBudget" type="number" min="1" max="9007199254740991" required placeholder="填写本件装备材料上限"></label>
+<label class="field">锁定材料预算<input id="refineLockMaterialBudget" type="number" min="0" max="9007199254740991" required placeholder="0表示不消耗锁定材料"></label>
+<label class="field">操作间隔（毫秒）<input id="refineDelayMs" type="number" min="0" max="10000" step="1" required></label>
+</div><p class="muted">普通材料和锁定材料分别计入各自预算；本次设置不会自动购买材料或使用金砖。</p>
+<p id="refineRuleStatus" class="form-status" role="status"></p><div class="dialog-actions"><button type="submit" id="saveRefineRule" class="primary">保存目标并预览</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

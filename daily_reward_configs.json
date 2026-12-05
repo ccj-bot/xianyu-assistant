@@ -1,0 +1,236 @@
+{
+  "configurations": [
+    {
+      "provider": "dianfeng",
+      "current": true,
+      "version": "22736",
+      "versionAuthority": "login_manifest",
+      "source": "http://newcdn.hfqynn.top/data/22736/config.json",
+      "sourceEvidence": {
+        "assetSha256": "271858599b7a2e345e057bf8ac3b4ba8463e46094905dd43544f649c174f85e2",
+        "assetBytes": 32100309,
+        "nativeSourceSha256": "d5c92dfc6d391f3248b554a01c0015a526a71a032f3a111d31be25d5bad1e382",
+        "versionResolution": "RemoteConfigs._resolveConfigVer prefers selected login manifest; observed WS version22672 differs from manifest22736",
+        "runtimeManifestRecheckRequired": true
+      },
+      "tables": {
+        "CardConf": {
+          "1": {
+            "id": 1,
+            "cardSpend": 0
+          },
+          "4001": {
+            "id": 4001,
+            "cardSpend": 800
+          },
+          "4002": {
+            "id": 4002,
+            "cardSpend": 3000
+          },
+          "4003": {
+            "id": 4003,
+            "cardSpend": 12800
+          }
+        },
+        "DailyTaskConf": {
+          "1": {
+            "id": 1,
+            "completeCondition": 1,
+            "completeValue": 1,
+            "rewardPoints": 5
+          },
+          "2": {
+            "id": 2,
+            "completeCondition": 2,
+            "completeValue": 1,
+            "rewardPoints": 5
+          },
+          "3": {
+            "id": 3,
+            "completeCondition": 3,
+            "completeValue": 3,
+            "rewardPoints": 15
+          },
+          "4": {
+            "id": 4,
+            "completeCondition": 4,
+            "completeValue": 2,
+            "rewardPoints": 15
+          },
+          "5": {
+            "id": 5,
+            "completeCondition": 5,
+            "completeValue": 5,
+            "rewardPoints": 5
+          },
+          "6": {
+            "id": 6,
+            "completeCondition": 6,
+            "completeValue": 3,
+            "rewardPoints": 15
+          },
+          "7": {
+            "id": 7,
+            "completeCondition": 7,
+            "completeValue": 3,
+            "rewardPoints": 15
+          },
+          "8": {
+            "id": 8,
+            "completeCondition": 13,
+            "completeValue": 1,
+            "rewardPoints": 5
+          },
+          "9": {
+            "id": 9,
+            "completeCondition": 12,
+            "completeValue": 1,
+            "rewardPoints": 15
+          },
+          "10": {
+            "id": 10,
+            "completeCondition": 14,
+            "completeValue": 1,
+            "rewardPoints": 15
+          }
+        },
+        "DayLimitConf": {
+          "1": {
+            "id": 1,
+            "limit": 20
+          },
+          "2": {
+            "id": 2,
+            "limit": 40
+          },
+          "3": {
+            "id": 3,
+            "limit": 60
+          },
+          "4": {
+            "id": 4,
+            "limit": 80
+          },
+          "5": {
+            "id": 5,
+            "limit": 100
+          }
+        },
+        "WeekLimitConf": {
+          "1": {
+            "id": 1,
+            "limit": 100
+          },
+          "2": {
+            "id": 2,
+            "limit": 200
+          },
+          "3": {
+            "id": 3,
+            "limit": 300
+          },
+          "4": {
+            "id": 4,
+            "limit": 400
+          },
+          "5": {
+            "id": 5,
+            "limit": 500
+          }
+        },
+        "SignConf": {
+          "1": {
+            "id": 1
+          },
+          "2": {
+            "id": 2
+          },
+          "3": {
+            "id": 3
+          },
+          "4": {
+            "id": 4
+          },
+          "5": {
+            "id": 5
+          },
+          "6": {
+            "id": 6
+          },
+          "7": {
+            "id": 7
+          },
+          "8": {
+            "id": 8
+          },
+          "9": {
+            "id": 9
+          },
+          "10": {
+            "id": 10
+          },
+          "11": {
+            "id": 11
+          },
+          "12": {
+            "id": 12
+          },
+          "13": {
+            "id": 13
+          },
+          "14": {
+            "id": 14
+          },
+          "15": {
+            "id": 15
+          },
+          "16": {
+            "id": 16
+          },
+          "17": {
+            "id": 17
+          },
+          "18": {
+            "id": 18
+          },
+          "19": {
+            "id": 19
+          },
+          "20": {
+            "id": 20
+          },
+          "21": {
+            "id": 21
+          },
+          "22": {
+            "id": 22
+          },
+          "23": {
+            "id": 23
+          },
+          "24": {
+            "id": 24
+          },
+          "25": {
+            "id": 25
+          },
+          "26": {
+            "id": 26
+          },
+          "27": {
+            "id": 27
+          },
+          "28": {
+            "id": 28
+          },
+          "29": {
+            "id": 29
+          },
+          "30": {
+            "id": 30
+          }
+        }
+      }
+    }
+  ]
+}

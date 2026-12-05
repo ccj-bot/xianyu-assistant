@@ -1,0 +1,289 @@
+{
+  "configurations": [
+    {
+      "provider": "dream",
+      "current": true,
+      "version": "22703",
+      "serverId": 26501,
+      "source": "http://202.189.8.250:29999/data/22703/config.json",
+      "sourceEvidence": {
+        "assetSha256": "28cbf278668b2930b308bb375675f03bff195059e922073e61e4a3bdd31b031f",
+        "assetBytes": 17908839,
+        "assetObservedAtUtc": "2026-10-24T01:19:56.199964+00:00",
+        "publicManifestUrl": "http://202.189.8.250:28080/login/manifest",
+        "publicManifestVersion": "22703",
+        "publicManifestCdnUrl": "http://202.189.8.250:29999",
+        "runtimeVersionObservedByThisAudit": false,
+        "runtimeVersionLinkedToAsset": true,
+        "requiresSameConnectionRuntimeVersionRecheck": true,
+        "scope": "current public resource snapshot for parent-observed Dream server26501 version22703"
+      },
+      "tables": {
+        "CardConf": {
+          "1": {
+            "id": 1,
+            "name": "CardConf_name_1",
+            "rank": 4,
+            "activityID": 11,
+            "cardSpend": 0,
+            "cardDay": -1,
+            "cardDescription": "",
+            "path": "items/baoxiang_huangjin",
+            "tips": "CardConf_tips_1",
+            "cardBenefit": [],
+            "cardReward": [],
+            "cardRewardDaily": [
+              {
+                "type": 3,
+                "itemId": 3201,
+                "weight": 1,
+                "value": 50
+              },
+              {
+                "type": 3,
+                "itemId": 1001,
+                "weight": 1,
+                "value": 30
+              },
+              {
+                "type": 3,
+                "itemId": 1012,
+                "weight": 1,
+                "value": 20
+              },
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 2000
+              },
+              {
+                "type": 3,
+                "itemId": 1022,
+                "weight": 1,
+                "value": 800
+              },
+              {
+                "type": 3,
+                "itemId": 1023,
+                "weight": 1,
+                "value": 10
+              }
+            ]
+          },
+          "4001": {
+            "id": 4001,
+            "name": "CardConf_name_2",
+            "rank": 3,
+            "activityID": 11,
+            "cardSpend": 800,
+            "cardDay": 7,
+            "cardDescription": "CardConf_cardDescription_1",
+            "path": "items/baoxiang_huangjin",
+            "tips": "CardConf_tips_2",
+            "cardBenefit": [
+              {
+                "benefit": 2,
+                "type": 4,
+                "value": 0.1
+              },
+              {
+                "benefit": 2,
+                "type": 14,
+                "value": 0.1
+              }
+            ],
+            "cardReward": [
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 80
+              }
+            ],
+            "cardRewardDaily": [
+              {
+                "type": 3,
+                "itemId": 1023,
+                "weight": 1,
+                "value": 10
+              },
+              {
+                "type": 3,
+                "itemId": 1022,
+                "weight": 1,
+                "value": 1000
+              },
+              {
+                "type": 3,
+                "itemId": 1026,
+                "weight": 1,
+                "value": 1000
+              },
+              {
+                "type": 3,
+                "itemId": 1014,
+                "weight": 1,
+                "value": 2000
+              }
+            ]
+          },
+          "4002": {
+            "id": 4002,
+            "name": "CardConf_name_3",
+            "rank": 2,
+            "activityID": 11,
+            "cardSpend": 3000,
+            "cardDay": 30,
+            "cardDescription": "CardConf_cardDescription_2",
+            "path": "items/baoxiang_huangjin",
+            "tips": "CardConf_tips_3",
+            "cardBenefit": [
+              {
+                "benefit": 3,
+                "type": 11,
+                "value": 7200
+              },
+              {
+                "benefit": 3,
+                "type": 14,
+                "value": 0.1
+              }
+            ],
+            "cardReward": [
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 300
+              }
+            ],
+            "cardRewardDaily": [
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 3000
+              },
+              {
+                "type": 3,
+                "itemId": 1023,
+                "weight": 1,
+                "value": 15
+              },
+              {
+                "type": 3,
+                "itemId": 10002,
+                "weight": 1,
+                "value": 50
+              },
+              {
+                "type": 3,
+                "itemId": 1033,
+                "weight": 1,
+                "value": 15
+              }
+            ]
+          },
+          "4003": {
+            "id": 4003,
+            "name": "CardConf_name_4",
+            "rank": 1,
+            "activityID": 11,
+            "cardSpend": 12800,
+            "cardDay": -1,
+            "cardDescription": "CardConf_cardDescription_3",
+            "path": "items/baoxiang_huangjin",
+            "tips": "CardConf_tips_4",
+            "cardBenefit": [
+              {
+                "benefit": 4,
+                "type": 11,
+                "value": 7200
+              },
+              {
+                "benefit": 4,
+                "type": 4,
+                "value": 0.1
+              }
+            ],
+            "cardReward": [
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 1280
+              }
+            ],
+            "cardRewardDaily": [
+              {
+                "type": 2,
+                "itemId": 0,
+                "weight": 1,
+                "value": 3000
+              },
+              {
+                "type": 3,
+                "itemId": 3201,
+                "weight": 1,
+                "value": 50
+              },
+              {
+                "type": 3,
+                "itemId": 1022,
+                "weight": 1,
+                "value": 1000
+              },
+              {
+                "type": 3,
+                "itemId": 1023,
+                "weight": 1,
+                "value": 20
+              },
+              {
+                "type": 3,
+                "itemId": 1033,
+                "weight": 1,
+                "value": 20
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "provider": "dianfeng",
+      "current": true,
+      "version": "22736",
+      "versionAuthority": "login_manifest",
+      "source": "http://newcdn.hfqynn.top/data/22736/config.json",
+      "sourceEvidence": {
+        "assetSha256": "271858599b7a2e345e057bf8ac3b4ba8463e46094905dd43544f649c174f85e2",
+        "assetBytes": 32100309,
+        "nativeSourceSha256": "d5c92dfc6d391f3248b554a01c0015a526a71a032f3a111d31be25d5bad1e382",
+        "versionResolution": "RemoteConfigs._resolveConfigVer prefers selected login manifest; observed WS version22672 differs from manifest22736",
+        "runtimeManifestRecheckRequired": true
+      },
+      "tables": {
+        "CardConf": {
+          "1": {
+            "id": 1,
+            "cardSpend": 0
+          },
+          "4001": {
+            "id": 4001,
+            "cardSpend": 800
+          },
+          "4002": {
+            "id": 4002,
+            "cardSpend": 3000
+          },
+          "4003": {
+            "id": 4003,
+            "cardSpend": 12800
+          }
+        }
+      }
+    }
+  ]
+}
