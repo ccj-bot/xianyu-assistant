@@ -8,6 +8,8 @@ backups/
 releases/
 work/
 outputs/
+receipts/
+batches/
 docs/
 tools/hope_pet_batch/
 .agent-handoff/
@@ -18,6 +20,7 @@ __pycache__/
 *.sqlite*
 *.db
 *.log
+*.lock
 *.jsonl
 *.ndjson
 *.csv
